@@ -13,7 +13,11 @@ load_env() {
 }
 
 load_env
-INTERVAL="${KDECK_PYTHON_GOAL_RUNNER_INTERVAL_SECONDS:-120}"
+# 1回に投入するゴールは1つだけ（優先度の高い順の最初の1つ）なので、この間隔が1日に投入できる数の上限になる。
+# 120秒だと1日約690回で、2026-12-16〜17 に間隔の短いゴール（kmind-x-reply-candidates 15分・kmail-sales-autoreply 10分）が
+# 増えたら全回が埋まり、優先度45より後ろ（kurage-shorts-youtube-upload・heteml-session-clean など）が3日回らなかった。
+# 30秒で1日約2,400回にした（2026-12-18）。
+INTERVAL="${KDECK_PYTHON_GOAL_RUNNER_INTERVAL_SECONDS:-30}"
 mkdir -p storage
 
 while true; do
